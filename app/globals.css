@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Design Tokens ─── */
+@theme inline {
+  /* Colors */
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-bright: #393939;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #1b1b1b;
+  --color-surface-container: #1f1f1f;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-highest: #353535;
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #ebbbb4;
+  --color-inverse-surface: #e2e2e2;
+  --color-inverse-on-surface: #303030;
+  --color-outline: #b18780;
+  --color-outline-variant: #603e39;
+  --color-surface-tint: #ffb4a8;
+  --color-primary: #ffb4a8;
+  --color-on-primary: #690100;
+  --color-primary-container: #ff5540;
+  --color-on-primary-container: #5c0000;
+  --color-inverse-primary: #c00100;
+  --color-secondary: #c6c6c7;
+  --color-on-secondary: #2f3131;
+  --color-secondary-container: #454747;
+  --color-on-secondary-container: #b4b5b5;
+  --color-tertiary: #c8c6c5;
+  --color-on-tertiary: #313030;
+  --color-tertiary-container: #929090;
+  --color-on-tertiary-container: #2a2a2a;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #ffdad4;
+  --color-primary-fixed-dim: #ffb4a8;
+  --color-on-primary-fixed: #410000;
+  --color-on-primary-fixed-variant: #930100;
+  --color-secondary-fixed: #e2e2e2;
+  --color-secondary-fixed-dim: #c6c6c7;
+  --color-on-secondary-fixed: #1a1c1c;
+  --color-on-secondary-fixed-variant: #454747;
+  --color-tertiary-fixed: #e5e2e1;
+  --color-tertiary-fixed-dim: #c8c6c5;
+  --color-on-tertiary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed-variant: #474746;
+  --color-background: #131313;
+  --color-on-background: #e2e2e2;
+  --color-surface-variant: #353535;
+  --color-digital-red: #FF0000;
+  --color-threat-high: #FF0000;
+  --color-threat-medium: #FF8A00;
+  --color-threat-low: #00FF41;
+  --color-terminal-gray: #666666;
+  --color-surface-border: #333333;
+
+  /* Fonts */
+  --font-headline: "Anton", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing */
+  --spacing-gutter: 16px;
+  --spacing-margin-mobile: 20px;
+  --spacing-margin-desktop: 64px;
+
+  /* Animations */
+  --animate-pulse-glow: pulse-glow 2s infinite;
+  --animate-fade-in-up: fade-in-up 0.7s ease-out forwards;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-terminal-type: terminal-type 0.5s ease-out forwards;
+  --animate-scan-line: scan-line 4s linear infinite;
+  --animate-grid-pulse: grid-pulse 8s ease-in-out infinite;
+  --animate-hex-float: hex-float 6s ease-in-out infinite;
+}
+
+/* ─── Keyframes ─── */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes terminal-type {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes hex-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Base Styles ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #131313;
+  color: #e2e2e2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  line-height: 150%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #FF0000;
+  color: white;
+}
+
+/* ─── Utility Classes ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(51, 51, 51, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 51, 51, 0.5) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+}
+
+/* ─── Scroll Reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.stagger-children.revealed > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(2) { transition-delay: 120ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(3) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(4) { transition-delay: 360ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(5) { transition-delay: 480ms; opacity: 1; transform: translateY(0); }
+.stagger-children.revealed > *:nth-child(6) { transition-delay: 600ms; opacity: 1; transform: translateY(0); }
+
+/* ─── Hero Background Canvas ─── */
+.hero-canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-canvas-container canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Hero scan line overlay ─── */
+.hero-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.3), transparent);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Typography Helpers ─── */
+.font-display-lg { font-family: "Anton", sans-serif; }
+.text-display-lg {
+  font-size: 96px;
+  line-height: 100%;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+
+.font-headline-lg { font-family: "Anton", sans-serif; }
+.text-headline-lg {
+  font-size: 48px;
+  line-height: 110%;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.font-headline-lg-mobile { font-family: "Anton", sans-serif; }
+.text-headline-lg-mobile {
+  font-size: 32px;
+  line-height: 110%;
+  font-weight: 400;
+}
+
+.font-headline-md { font-family: "Anton", sans-serif; }
+.text-headline-md {
+  font-size: 24px;
+  line-height: 120%;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+.font-body-lg { font-family: "JetBrains Mono", monospace; }
+.text-body-lg {
+  font-size: 18px;
+  line-height: 160%;
+  font-weight: 400;
+}
+
+.font-body-md { font-family: "JetBrains Mono", monospace; }
+.text-body-md {
+  font-size: 14px;
+  line-height: 150%;
+  font-weight: 400;
+}
+
+.font-code-sm { font-family: "JetBrains Mono", monospace; }
+.text-code-sm {
+  font-size: 12px;
+  line-height: 140%;
+  font-weight: 500;
+}
+
+.font-label-caps { font-family: "JetBrains Mono", monospace; }
+.text-label-caps {
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+/* ─── Button Pulse ─── */
+.btn-pulse {
+  animation: pulse-glow 2s infinite;
+}
+
+/* ─── Terminal typing effect ─── */
+.terminal-line {
+  opacity: 0;
+  animation: terminal-type 0.5s ease-out forwards;
+}
+
+.terminal-line:nth-child(1) { animation-delay: 0.8s; }
+.terminal-line:nth-child(2) { animation-delay: 1.4s; }
+.terminal-line:nth-child(3) { animation-delay: 2.0s; }
+.terminal-line:nth-child(4) { animation-delay: 2.6s; }
+
+/* ─── Hover effects ─── */
+.card-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  border-color: #FF0000;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.1);
+}
+
+/* ─── Mobile responsive typography ─── */
+@media (max-width: 768px) {
+  .text-display-lg {
+    font-size: 48px;
+  }
+  .text-headline-lg {
+    font-size: 32px;
+  }
+}
