@@ -32,12 +32,6 @@ export default function Home() {
             href="#"
             className="text-secondary hover:text-digital-red transition-colors duration-300"
           >
-            AISOC
-          </a>
-          <a
-            href="#"
-            className="text-secondary hover:text-digital-red transition-colors duration-300"
-          >
             Integrations
           </a>
           <a
@@ -409,7 +403,10 @@ export default function Home() {
             AISOC.CLOUD
           </div>
           <p className="font-code-sm text-secondary text-xs uppercase">
-            © 2024 AISOC. All Rights Reserved.
+            © 2026-27 AISOC. All Rights Reserved.
+          </p>
+          <p className="font-code-sm text-terminal-gray text-[10px] uppercase mt-4 max-w-[250px] leading-relaxed">
+            This is a mockup demo landing page made by Arcnetic Private Limited for aisoc.cloud.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 w-full md:w-auto">
